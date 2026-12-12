@@ -404,6 +404,15 @@ jobs:
           fi
           echo "机型已正确选中: jdcloud_re-ss-01"
 
+          if ! grep -q '^CONFIG_KERNEL_DEBUG_INFO_BTF=y' .config; then
+            echo "::error::CONFIG_KERNEL_DEBUG_INFO_BTF 未生效！"
+            grep -E 'DEBUG_INFO|BTF' .config || true
+            exit 1
+          fi
+
+
+
+
       - name: 依赖闭环校验 (Verify full UI stack survived defconfig)
         run: |
           # defconfig 对依赖不满足的包是静默丢弃的。这里逐项校验，
